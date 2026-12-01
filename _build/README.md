@@ -38,5 +38,5 @@ encrypts with the shared salt, writes `prushield/index.html` and checks that the
 The page loads html2canvas and jsPDF from cdnjs for its PDF one-pager, and downloads the PDF directly outside Claude (no shim needed).
 
 ## Client files and the firm name
-The Retirement Calculator, PRUVantage, PRUApex Legacy Index II and PRUShield pages each have "Save client file" / "Open client file" buttons (a .json file the adviser keeps).
+The Retirement Calculator, PRUVantage, PRUApex Legacy Index II, PRUShield and Property Investment Return pages each have "Save client file" / "Open client file" buttons (a .json file the adviser keeps).
 Laura asked for "Isaac Chong & Associates" under the title on the landing page (inside the encrypted page only). The tool pages themselves still carry no firm or personal details.

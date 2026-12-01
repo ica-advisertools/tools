@@ -29,7 +29,7 @@ rep('<p class="eyebrow">Isaac Chong &amp; Associates · Property Return Statemen
 rep('<input id="advisorName" type="text" value="Isaac Chong &amp; Associates">','<input id="advisorName" type="text" value="" placeholder="Adviser name">');
 if(/Isaac Chong|Laura|laurahoi|9799/.test(s)) throw 'personal or firm details left in the team version';
 const BACK=fs.readFileSync('vantage/index.html','utf8').match(/<a href="\.\.\/"[^>]*>← All tools<\/a>/)[0];
-const head='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>[hidden]:not([hidden=until-found i]){display:none!important}body{padding-top:22px}</style></head><body>'+BACK;
+const head='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>[hidden]:not([hidden=until-found i]){display:none!important}body{padding-top:22px}</style>'+fs.readFileSync('_build/shim.js','utf8').trim()+'</head><body>'+BACK;
 fs.mkdirSync('property',{recursive:true});
 fs.writeFileSync('property/index.html', lock(head+s+'</body></html>','Property Investment Return Calculator','Enter the team password to open the calculator.')
   .replace('</style></head><body>\n<div class="lock"','</style></head><body>\n'+BACK+'\n<div class="lock"'));
