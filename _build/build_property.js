@@ -27,6 +27,7 @@ function rep(a,b){ const n=s.split(a).length-1; if(n!==1) throw 'expected one ma
 // Team version: no firm name
 rep('<p class="eyebrow">Isaac Chong &amp; Associates · Property Return Statement</p>','<p class="eyebrow">Property Return Statement</p>');
 rep('<input id="advisorName" type="text" value="Isaac Chong &amp; Associates">','<input id="advisorName" type="text" value="" placeholder="Adviser name">');
+s=s.split('https://claude.ai/artifact/Xpdtf6qEQuVAxEtbgH2i1f').join('../loan/');
 if(/Isaac Chong|Laura|laurahoi|9799/.test(s)) throw 'personal or firm details left in the team version';
 const BACK=fs.readFileSync('vantage/index.html','utf8').match(/<a href="\.\.\/"[^>]*>← All tools<\/a>/)[0];
 const head='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>[hidden]:not([hidden=until-found i]){display:none!important}body{padding-top:22px}</style>'+fs.readFileSync('_build/shim.js','utf8').trim()+'</head><body>'+BACK;

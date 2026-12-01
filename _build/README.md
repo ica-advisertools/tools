@@ -10,6 +10,7 @@ The site is password-locked pages that share one password and one salt:
 | `/legacy/` | PRUApex Legacy Index II Simulator | Laura's Claude artifact "PRUApex Legacy Index II Simulator" (https://claude.ai/artifact/Lx1KphCK6A9H1bqpZ2L6bm) |
 | `/prushield/` | PRUShield Premium & Claims Calculator | Laura's Claude artifact "PRUShield Premium & Claims Calculator" (https://claude.ai/artifact/AmciUL8CsuqEzFm3nufaEa) |
 | `/property/` | Property Investment Return Calculator (`PVW_PW=... node _build/build_property.js --landing`, source `_work/property_src.html`) | Laura's Claude artifact "Property Investment Return Calculator" (https://claude.ai/artifact/WPGcPfvoZ55SsRMEPuyUbP) |
+| `/loan/` | Home Loan Planner (`PVW_PW=... node _build/build_loan.js --landing`, source `_work/loan_src.html`) | Laura's Claude artifact "Home Loan Planner" (https://claude.ai/artifact/Xpdtf6qEQuVAxEtbgH2i1f) |
 | `/retirement/` | Retirement Calculator | Laura's Claude artifact "Retirement Calculator" (https://claude.ai/artifact/TbdWP73FnkbUKtMQhNJn5g) |
 
 Each page is `_build/lock_tpl.html` with its content encrypted inside (AES-GCM-256, key from PBKDF2-SHA256, 250,000 iterations, using the salt stored in each page's payload). The password is entered in lower case with spaces trimmed. **The password is never stored in this repo; ask Laura for it.** Never commit unencrypted tool content: this repo is public.
@@ -38,5 +39,5 @@ encrypts with the shared salt, writes `prushield/index.html` and checks that the
 The page loads html2canvas and jsPDF from cdnjs for its PDF one-pager, and downloads the PDF directly outside Claude (no shim needed).
 
 ## Client files and the firm name
-The Retirement Calculator, PRUVantage, PRUApex Legacy Index II, PRUShield and Property Investment Return pages each have "Save client file" / "Open client file" buttons (a .json file the adviser keeps).
+The Retirement Calculator, PRUVantage, PRUApex Legacy Index II, PRUShield, Property Investment Return and Home Loan Planner pages each have "Save client file" / "Open client file" buttons (a .json file the adviser keeps).
 Laura asked for "Isaac Chong & Associates" under the title on the landing page (inside the encrypted page only). The tool pages themselves still carry no firm or personal details.
