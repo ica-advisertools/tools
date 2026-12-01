@@ -1,6 +1,6 @@
 # How this site is built (for Claude)
 
-The site is four password-locked pages that share one password and one salt:
+The site is password-locked pages that share one password and one salt:
 
 | Path | What it is | Source of truth |
 |---|---|---|
@@ -9,6 +9,7 @@ The site is four password-locked pages that share one password and one salt:
 | `/vantage/` | PRUVantage Plan Simulator | Laura's Claude artifact "PRUVantage Plan Simulator" |
 | `/legacy/` | PRUApex Legacy Index II Simulator | Laura's Claude artifact "PRUApex Legacy Index II Simulator" (https://claude.ai/artifact/Lx1KphCK6A9H1bqpZ2L6bm) |
 | `/prushield/` | PRUShield Premium & Claims Calculator | Laura's Claude artifact "PRUShield Premium & Claims Calculator" (https://claude.ai/artifact/AmciUL8CsuqEzFm3nufaEa) |
+| `/property/` | Property Investment Return Calculator (`PVW_PW=... node _build/build_property.js --landing`, source `_work/property_src.html`) | Laura's Claude artifact "Property Investment Return Calculator" (https://claude.ai/artifact/WPGcPfvoZ55SsRMEPuyUbP) |
 | `/retirement/` | Retirement Calculator | Laura's Claude artifact "Retirement Calculator" (https://claude.ai/artifact/TbdWP73FnkbUKtMQhNJn5g) |
 
 Each page is `_build/lock_tpl.html` with its content encrypted inside (AES-GCM-256, key from PBKDF2-SHA256, 250,000 iterations, using the salt stored in each page's payload). The password is entered in lower case with spaces trimmed. **The password is never stored in this repo; ask Laura for it.** Never commit unencrypted tool content: this repo is public.
